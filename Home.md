@@ -227,4 +227,4 @@ _ = compiled_slab_jit(distance, T_ex, N_mol, A_au, dV, fine_wgrid, wavelength, R
 Calling ```compiled_slab``` will be **$\sim 100$ times faster after compiling**. Ideally, this is the function you would call inside an inference loop when fitting a slab model to data.
 
 ## Examples
-...
+Please see the [Examples](https://github.com/munozcar/iris/wiki/Examples) page for tutorials.
