@@ -2,6 +2,8 @@
 
 **iris** is a Python library to generate slab models of molecular emission in disks. 
 
+The modules in **iris** are optimized with **jax**, and set up to efficiently model the emission of multiple species simultaneously, as well as the effects of radial temperature gradients and Keplerian line broadening.
+
 ---
 
 ## Table of Contents  
