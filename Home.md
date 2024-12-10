@@ -8,6 +8,7 @@
 1. [Installation](#installation) 
 2. [Crash Course](#crash-course)  
 2.1 [Calculating Fluxes](#calculating-fluxes) 
+2.2 [Keplerian Broadening](#keplerian-broadening) 
 3. [Examples](#Examples)  
 4. [FAQ](#faq)  
 
@@ -25,6 +26,7 @@ and ```Python >= 3.8```
 ## Crash Course
 
 ### Calculating Fluxes
+
 With iris, the molecular emission lines are modeled using a slab technique, where the intensities are set by an average excitation temperature $(T_{ex})$, a column density ($N_{mol}$), and an emitting area $(A_{em})$. The population levels are assumed to be in Local Thermodynamic Equilibrium (LTE). That is, the excitation temperature  and the gas kinetic temperature are assumed to be the same.
 
 We assume the lines are Gaussians and have an intrinsic full-width-at-half-maximum $(\Delta V)$ which includes turbulent and thermal broadening. Note that $\Delta V$ is a free parameter set by the user.
@@ -33,7 +35,7 @@ Rather than directly calculating integrated line fluxes, iris generates an optic
 
 $\tau (\lambda) = \sum_{i}^{N} \tau_{0,i} e^{(-(\lambda - \lambda_0)^2/2\sigma_{\lambda}^2)} $
 
-where $\lambda_0$ is the rest wavelength of line $i$, $\sigma_{\lambda}$ is the line standard deviation, and the line-center optical depth is
+where $\lambda_0$ is the rest wavelength of line $i$, $\sigma_{\lambda}$ is the line standard deviation $\left( \frac{\Delta V}{2\sqrt{2 \log 2}} \right)$, and the line-center optical depth is
 
 $\tau_0 = \sqrt{\frac{\ln 2}{\pi}} \frac{A_{ul} N_{mol} \lambda_0^3}{4 \pi \Delta V} \left( x_l \frac{g_u}{g_l} - x_u \right)$.
 
@@ -49,5 +51,16 @@ The rightmost term above sets the final line profile, accounting for saturation 
   <img src="https://github.com/munozcar/iris/blob/main/src/iris/Images/lineshape.png" width="300" height="250">
   <br>
 </p>
+
+### Keplerian Broadening
+
+Optionally, we can go a step further and include the effects of Keplerian broadening on the line profiles. iris does this in 4 steps, which only add a couple milliseconds to the compute time:
+1. Make a standard flux model $F_{\lambda}$ with turbulent+thermal broadening only.
+2. Generate a flat, Keplerian disk model with inclination $i$, stellar mass $M_{*}$, innermost radius $r_{in}$, and outermost radius $r_{out}$.
+3. Finely sample the line-of-sight velocities $v_{LOS} = v_{K} \sin(i) \cos(\phi)$ within the emitting region, where $v_{K} = (G M_{*}/r)^{0.5}$ is the Keplerian velocity and $\phi$ is the azimuthal angle. Make a normalized histogram ($k_{LOS}$) of $v_{LOS}$.
+4. Convolve $F_{\lambda}$ with $k_{LOS}$. 
+
+The effects will be most noticeable for disks at high inclinations, very small inner radii, and/or with higher stellar masses. 
+
 ## Examples
 ...
