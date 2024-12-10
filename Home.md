@@ -7,7 +7,7 @@
 ## Table of Contents  
 1. [Installation](#installation) 
 2. [Crash Course](#crash-course)  
-3. [Examples](Examples)  
+3. [Examples](#Examples)  
 4. [FAQ](#faq)  
 
 ---
@@ -17,7 +17,9 @@ Install the package via pip:
 ```bash
 pip install iris-jwst
 ```
+
 ## Crash Course
 ...
+
 ## Examples
 ...
