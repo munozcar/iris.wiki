@@ -45,7 +45,9 @@ $F(\lambda) = \left(\frac{A_{em}}{d^2}\right) B_{\nu}(T) \left( 1 - e^{-\tau(\la
 
 The rightmost term above sets the final line profile, accounting for saturation effects at the line center. 
 
-<img src="https://github.com/munozcar/iris/blob/main/src/iris/iris.png" alt="Description" width="100">
-
+<p align='center'>
+  <img src="./src/iris/Images/lineshape.png" width="250" height="250">
+  <br>
+</p>
 ## Examples
 ...
