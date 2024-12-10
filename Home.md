@@ -83,13 +83,15 @@ The effects will be most noticeable for disks at high inclinations, very small i
 ### Initial Settings 
 
 Whenever we work with iris, first we need to **import jax in 64-bit mode**. This is very important for the kind of calculations made by iris:
-```
+
+```python
 import jax 
 jax.config.update("jax_enable_x64", True)
 ```
 
 We can then import any other useful packages and iris itself:
-```
+
+```python
 import jax.numpy as jnp
 
 import numpy as np
@@ -104,7 +106,7 @@ from iris import setup
 The very first time we model a molecule, we need to download the corresponding HITRAN spectroscopic data. iris will do this for you.
 First we specify a path where we want the data to be downloaded, and then we use ```setup.setup_linelists``` to fetch and format the data:
 
-```
+```python
 path_to_moldata = './'  # path where we want to save the HITRAN data
 
 # Get the data for H$_2$O and $^{13}$CO
@@ -118,25 +120,25 @@ Note the signature of this function: the first argument is the **isotopolog name
 ### Making a Slab Model
 
 1. Define a wavelength grid (in micron) to evaluate opacities. The spacing should correspond to an $R \sim 10^{5-6}$ or whatever is enough to sample the intrinsic line widths $\Delta V$ you want. 
-```
+```python
 fine_wgrid = np.arange(11.5, 18.5, 1e-5)
 ```
 Here we make a wavelength grid from 11.5 to 18.5 micron, spaced out by $10^{-5}$ micron intervals.
 
 2. Define a wavelength to downsample the final flux model. This will usually be the **wavelength grid of your data**.
-```
+```python
 obs_wgrid = np.arange(12.0,18.0,0.002)
 ```
 Be careful ```obs_wgrid``` is within ```fine_wgrid```, otherwise it's impossible to downsample the model.
 
 3. Define the resolving power of the instrument
-```
+```python
 R = 3200
 ```
 iris will convolve the flux density model with a Gaussian of equivalent width to the resolving power provided.
 
 4. Initialize the ```slab``` object. You only need to do this once, it will take a few seconds to parse the molecular data.
-```
+```python
 slab = iris.slab(molecules=['CO2', 'H2O'], wlow=11.0, whigh=19.0, path_to_moldata=path_to_moldata)
 ```
 We have created a slab object to model $\text{CO}_2$ and $\text{H}_2\text{O}$, including data from 11 to 19 micron, reading from the folder defined above. Some important things to consider:
@@ -144,7 +146,7 @@ We have created a slab object to model $\text{CO}_2$ and $\text{H}_2\text{O}$, i
 * The ```wlow``` and ```whigh``` min. and max. wavelengths **should extend beyond** the wavelength range spanned by ```fine_wgrid```. Otherwise, you risk missing molecular lines. Still, the code will be faster when using a smaller wavelength range.
 
 5. Set up the wavelength grid in the ```slab```:
-```
+```python
 slab.setup_grid(fine_wgrid, obs_wgrid, R)
 ```
 We call ```setup_grid``` any time we want to update the wavelength grid.
@@ -152,12 +154,12 @@ We call ```setup_grid``` any time we want to update the wavelength grid.
 6. Define your disk parameters.
 
 Distance to source:
-```
+```python
 distance = 120 # pc
 ```
 
 The temperature, column density, emitting area, and $\Delta V$ parameters **must each be (M, N) arrays**: the model parameters are matrices with M rows and N columns, where **M is the number of species** and **N is the number of components**.
-```
+```python
 # Excitation temperatures for each molecule in K
 T_ex =  np.array([np.array([800.0, 400.0, 200.0]),
                   np.array([800.0, 400.0, 200.0])])
@@ -178,20 +180,21 @@ Here we are modeling 3 slabs for $\text{CO}_2$ and $\text{H}_2\text{O}$ each. No
 For now, let's ignore Keplerian broadening. 
 
 We call the ```slab.setup_disk``` module every time we wish to update a physical parameter.
-```
+```python
 slab.setup_disk(distance, T_ex=T_ex, N_mol=N_mol, A_au=A_au, dV=dV)
 ```
 
 8. Generate the slab model.
 
 We use the ```slab.simulate``` module to calculate the slab model.
-```
+```python
 slab.simulate()
 ```
 If we wanted to include Keplerian effects, we would define an inclination, stellar mass, and innermost radius, and call ```slab.simulate_keplerian()```
 
 The full flux density model can then be accessed as ```flux.flux_model```. The **downsampled and convolved model** is ```slab.downsampled_flux```.
-```
+
+```python
 plt.figure(figsize=(17,4))
 
 plt.plot(obs_wgrid, slab.downsampled_flux, color='orangered', lw=1)
@@ -213,7 +216,7 @@ plt.ylabel('Flux (Jy)', fontsize=17)
 
 Thanks to ```jax```, we can greatly speed-up performance by **jit-compiling** the code. In short, we want to define a function that calls ```slab.setup_disk```, ```slab.setup_grid```, and ```slab.simulate()```. Then we compile using ```jax.jit()```:
 
-```
+```python
 def compiled_slab(distance, T_ex, N_mol, A_au, dV, fine_wgrid, wavelength, R):
 
     slab.setup_disk(distance, T_ex, N_mol, A_au, dV) # initialize object
