@@ -31,7 +31,7 @@ With iris, the molecular emission lines are modeled using a slab technique, wher
 
 We assume the lines are Gaussians and have an intrinsic full-width-at-half-maximum $(\Delta V)$ which includes turbulent and thermal broadening. Note that $\Delta V$ is a free parameter set by the user.
 
-Rather than directly calculating integrated line fluxes, iris generates an optical depth grid which is then used to calculate the opacity-weighted flux density. For each species, we estimate the total optical depth of lines $i=1,2,...,N$ as
+Rather than directly calculating integrated line fluxes, iris generates an optical depth grid at a very high resolution ($\lambda / \delta \lambda  \sim 10^6$) which is then used to calculate the opacity-weighted flux density. For each species, we estimate the total optical depth of lines $i=1,2,...,N$ as
 
 $\tau (\lambda) = \sum_{i}^{N} \tau_{0,i} e^{(-(\lambda - \lambda_0)^2/2\sigma_{\lambda}^2)} $
 
