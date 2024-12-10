@@ -52,6 +52,8 @@ The rightmost term above sets the final line profile, accounting for saturation 
   <br>
 </p>
 
+The flux model is then post-processed by iris to a user-specified resolving power (R) and wavelength grid. 
+
 ### Keplerian Broadening
 
 Optionally, we can go a step further and include the effects of Keplerian broadening on the line profiles. iris does this in 4 steps, which only add a couple milliseconds to the compute time:
