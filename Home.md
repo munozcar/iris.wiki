@@ -207,8 +207,24 @@ plt.ylabel('Flux (Jy)', fontsize=17)
 
 
 ### Compiling the Code
-fff
 
+Thanks to ```jax```, we can greatly speed-up performance by **jit-compiling** the code. In short, we want to define a function that calls ```slab.setup_disk```, ```slab.setup_grid```, and ```slab.simulate()```. Then we compile using ```jax.jit()```:
+
+```
+def compiled_slab(distance, T_ex, N_mol, A_au, dV, fine_wgrid, wavelength, R):
+
+    slab.setup_disk(distance, T_ex, N_mol, A_au, dV) # initialize object
+    slab.setup_grid(fine_wgrid, wavelength, R) # set up wavelength and model parameters
+    slab.simulate() # make model
+
+    return slab.downsampled_flux, slab.flux_model
+
+'''Just-in-time compilation'''
+compiled_slab_jit = jax.jit(compiled_slab)
+_ = compiled_slab_jit(distance, T_ex, N_mol, A_au, dV, fine_wgrid, wavelength, R)
+```
+
+Calling ```compiled_slab``` will be **$\sim 100$ times faster after compiling**. Ideally, this is the function you would call inside an inference loop when fitting a slab model to data.
 
 ## Examples
 ...
