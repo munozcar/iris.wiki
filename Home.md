@@ -188,6 +188,7 @@ We use the ```slab.simulate``` module to calculate the slab model.
 ```
 slab.simulate()
 ```
+If we wanted to include Keplerian effects, we would define an inclination, stellar mass, and innermost radius, and call ```slab.simulate_keplerian()```
 
 The full flux density model can then be accessed as ```flux.flux_model```. The **downsampled and convolved model** is ```slab.downsampled_flux```.
 ```
