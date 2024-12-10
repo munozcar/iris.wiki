@@ -230,3 +230,23 @@ Calling ```compiled_slab``` will be **$\sim 100$ times faster after compiling**.
 
 ## Examples
 Please see the [Examples](https://github.com/munozcar/iris/wiki/Examples) page for tutorials.
+
+ ---
+
+## FAQ
+
+1. Do I need a GPU?
+
+Not necessarily. You can install the CPU-only version of ```jax``` to use iris. **But** the code will be substantially slower, since the computations cannot be vectorized that way. It will take about $1000 \times$ longer to generate a slab (~ a few seconds). 
+ 
+2. How do I install jax?
+
+Please see: https://jax.readthedocs.io/en/latest/installation.html and follow the instructions for your particular GPU and operating system.
+
+3. Can I run this on a MacBook Pro M(1-4)?
+
+The short answer is no. iris is not set up to run on a personal laptop, and ```jax``` is not yet optimized to use the MacBook GPU. You can still install the CPU-only version of ```jax``` (See 1).
+
+4. How much **GPU memory** do I need?
+
+It depends. For a few molecules and temperature components, 16 GB should be enough. To model temperature gradients with tens of components or full retrievals of many species and isotopologs, you'll need access to a computing cluster with an **A100** GPU with 40 GB or more. Services like Google Colab provide these for $1.50 / hr.
