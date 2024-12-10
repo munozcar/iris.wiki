@@ -67,6 +67,7 @@ downsampled_model, full_model = compiled_slab_jit(distance, T_ex, N_mol, A_au, d
 ```
 
 ## 2 Components H2O
+For this we can re-use most of the code from Example 1, we just need to change the parameter matrices to model 2 components. In fact, **we do not need to re-initialize the slab object or re-compile the code** at all!
 
 ## 3 Components H2O and CO2 with Thermal Broadening
 
