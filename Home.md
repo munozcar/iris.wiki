@@ -107,6 +107,7 @@ path_to_moldata = './'  # path where we want to save the HITRAN data
 
 # Get the data for H$_2$O and $^{13}$CO
 setup.setup_linelists('H2O', 'H2O', 1, path_to_moldata)
+setup.setup_linelists('CO2', 'CO2', 1, path_to_moldata)
 setup.setup_linelists('13CO', 'CO', 2, path_to_moldata)
 ```
 
@@ -118,18 +119,92 @@ Note the signature of this function: the first argument is the **isotopolog name
 ```
 fine_wgrid = np.arange(11.5, 18.5, 1e-5)
 ```
+Here we make a wavelength grid from 11.5 to 18.5 micron, spaced out by $10^{-5}$ micron intervals.
+
 2. Define a wavelength to downsample the final flux model. This will usually be the **wavelength grid of your data**.
 ```
 obs_wgrid = np.arange(12.0,18.0,0.002)
 ```
+Be careful ```obs_wgrid``` is within ```fine_wgrid```, otherwise it's impossible to downsample the model.
+
 3. Define the resolving power of the instrument
 ```
 R = 3200
 ```
-4. Initialize the ```slab``` object. 
+iris will convolve the flux density model with a Gaussian of equivalent width to the resolving power provided.
+
+4. Initialize the ```slab``` object. You only need to do this once, it will take a few seconds to parse the molecular data.
 ```
 slab = iris.slab(molecules=['CO2', 'H2O'], wlow=11.0, whigh=19.0, path_to_moldata=path_to_moldata)
 ```
+We have created a slab object to model $\text{CO}_2$ and $\text{H}_2\text{O}$, including data from 11 to 19 micron, reading from the folder defined above. Some important things to consider:
+* iris will model the molecules **in the order provided**.
+* The ```wlow``` and ```whigh``` min. and max. wavelengths **should extend beyond** the wavelength range spanned by ```fine_wgrid```. Otherwise, you risk missing molecular lines. Still, the code will be faster when using a smaller wavelength range.
+
+5. Set up the wavelength grid in the ```slab```:
+```
+slab.setup_grid(fine_wgrid, obs_wgrid, R)
+```
+We call ```setup_grid``` any time we want to update the wavelength grid.
+
+6. Define your disk parameters.
+
+Distance to source:
+```
+distance = 120 # pc
+```
+
+The temperature, column density, emitting area, and $\Delta V$ parameters **must each be (M, N) arrays**: the model parameters are matrices with M rows and N columns, where **M is the number of species** and **N is the number of components**.
+```
+# Excitation temperatures for each molecule in K
+T_ex =  np.array([np.array([800.0, 400.0, 200.0]),
+                  np.array([800.0, 400.0, 200.0])])
+# column densities in cm^-2
+N_mol = np.array([np.array([1e16, 5e16, 1e16]),
+                  np.array([5e18, 5e17, 1e17])])
+# emitting areas in au^2
+A_au =  np.array([np.array([0.1, 1.0, 10.0]),
+                  np.array([0.1, 1.0, 10.0])])
+
+# intrinsic line widths in km/s (line FWHM)
+dV =    np.array([np.array([2.0, 2.0, 2.0]),
+                  np.array([2.0, 2.0, 2.0])])
+```
+Here we are modeling 3 slabs for $\text{CO}_2$ and $\text{H}_2\text{O}$ each. Note that each slab has a different temperature (800, 400, 200 K), column density and area, but all have the same line width of 2 km/s. This is one way we can model radial **temperature gradients** in disks.
+
+7. Set up the disk object.
+For now, let's ignore Keplerian broadening. 
+
+We call the ```slab.setup_disk``` module every time we wish to update a physical parameter.
+```
+slab.setup_disk(distance, T_ex=T_ex, N_mol=N_mol, A_au=A_au, dV=dV)
+```
+
+8. Generate the slab model.
+
+We use the ```slab.simulate``` module to calculate the slab model.
+```
+slab.simulate()
+```
+
+The full flux density model can then be accessed as ```flux.flux_model```. The **downsampled and convolved model** is ```slab.downsampled_flux```.
+```
+plt.figure(figsize=(17,4))
+
+plt.plot(obs_wgrid, normal, color='orangered', lw=1)
+
+plt.xlim(12, 18.0)
+
+plt.tick_params(direction='in', top=True, right=True, length=5, labelsize=14)
+plt.xlabel('Wavelength ($\mu$m)', fontsize=17)
+plt.ylabel('Flux (Jy)', fontsize=17)
+```
+
+<p align='center'>
+  <img src="https://github.com/munozcar/iris/blob/main/src/iris/Images/examplemodel.png" width="850" height="200">
+  <br>
+</p>
+
 
 ### Compiling the Code
 fff
