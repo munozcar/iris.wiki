@@ -62,5 +62,10 @@ Optionally, we can go a step further and include the effects of Keplerian broade
 
 The effects will be most noticeable for disks at high inclinations, very small inner radii, and/or with higher stellar masses. 
 
+<p align='center'>
+  <img src="https://github.com/munozcar/iris/blob/main/src/iris/Images/keplerian.png" width="720" height="240">
+  <br>
+</p>
+
 ## Examples
 ...
