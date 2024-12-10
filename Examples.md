@@ -67,7 +67,26 @@ downsampled_model, full_model = compiled_slab_jit(distance, T_ex, N_mol, A_au, d
 ```
 
 ## 2 Components H2O
-For this we can re-use most of the code from Example 1, we just need to change the parameter matrices to model 2 components. In fact, **we do not need to re-initialize the slab object or re-compile the code** at all!
+For this we can re-use most of the code from Example 1, we just need to change the parameter matrices to model 2 components. In fact, **we do not need to re-initialize the slab object or re-compile the code** at all, since we are still using the same ```slab``` object.
+
+We will model 2 components with temperatures 1000 and 500 K, $N_{mol}$ of $10^{18}$ and $10^{17}$ cm $^{-2}$, and emitting areas of 0.5 and 5.0 au $^{2}$
+
+Note that in principle **we could define different line widths for each component**.
+
+```python
+# Excitation temperatures for each molecule in K
+T_ex =  np.array([np.array([1000.0, 500.0])])
+# column densities in cm^-2
+N_mol = np.array([np.array([1e18, 1e17])])
+# emitting areas in au^2
+A_au =  np.array([np.array([0.5, 5.0])])
+
+# intrinsic line widths in km/s (line FWHM)
+dV =  np.array([np.array([2.0, 2.0])])
+
+downsampled_model, full_model = compiled_slab_jit(distance, T_ex, N_mol, A_au, dV, fine_wgrid, obs_wgrid, R)
+```
+
 
 ## 3 Components H2O and CO2 with Thermal Broadening
 
