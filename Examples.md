@@ -173,6 +173,3 @@ downsampled_model, full_model = compiled_slab_jit(distance, T_ex, N_mol, A_au, d
 
 ## H2O with Power-law Temperature Gradient
 
-## H2O with Varying Resolving Power
-
-## Bayesian Retrieval of H2O
