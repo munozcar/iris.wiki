@@ -191,7 +191,7 @@ The full flux density model can then be accessed as ```flux.flux_model```. The *
 ```
 plt.figure(figsize=(17,4))
 
-plt.plot(obs_wgrid, normal, color='orangered', lw=1)
+plt.plot(obs_wgrid, slab.downsampled_flux, color='orangered', lw=1)
 
 plt.xlim(12, 18.0)
 
