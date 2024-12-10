@@ -25,6 +25,40 @@ and ```Python >= 3.8```
 
 ## Crash Course
 
+### Initial Settings 
+
+Whenever we work with iris, first we need to **import jax in 64-bit mode**. This is very important for the kind of calculations made by iris:
+```
+import jax 
+jax.config.update("jax_enable_x64", True)
+```
+
+We can then import any other useful packages and iris itself:
+```
+import jax.numpy as jnp
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+import iris as iris
+from iris import setup
+```
+
+### Fetching HITRAN Data
+
+The very first time we model a molecule, we need to download the corresponding HITRAN spectroscopic data. iris will do this for you.
+First we specify a path where we want the data to be downloaded, and then we use ```setup.setup_linelists``` to fetch and format the data:
+
+```
+path_to_moldata = './'  # path where we want to save the HITRAN data
+
+# Get the data for H$_2$O and $^{13}$CO
+setup.setup_linelists('H2O', 'H2O', 1, path_to_moldata)
+setup.setup_linelists('13CO', 'CO', 2, path_to_moldata)
+```
+
+Note the signature of this function: the first argument is the **isotopolog name**, this can be whatever you want to name this species, e.g. '13CO' for $^{13} \text{CO}$. The second argument is the **HITRAN main isotopolog name**, this is the name for the main isotopolog in HITRAN, e.g. 'CO'. The third argument is the **HITRAN isotopolog number**, this is the ID number for the particular isotopolog of interest. For $^{13} \text{CO}$, the ID number is 2. You can easily find the ID numbers in the [HITRAN](https://hitran.org/lbl/) website.
+
 ### Calculating Fluxes
 
 With iris, the molecular emission lines are modeled using a slab technique, where the intensities are set by an average excitation temperature $(T_{ex})$, a column density ($N_{mol}$), and an emitting area $(A_{em})$. The population levels are assumed to be in Local Thermodynamic Equilibrium (LTE). That is, the excitation temperature  and the gas kinetic temperature are assumed to be the same.
