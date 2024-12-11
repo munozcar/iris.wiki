@@ -247,7 +247,7 @@ downsampled_model, full_model = compiled_slab_keplerian_jit(distance, T_ex, N_mo
 Below we can see a comparison between the same (full resolution) slab model with and without Keplerian broadening:
 
 <p align='center'>
-  <img src="https://github.com/munozcar/iris/blob/main/src/iris/Images/comparekepler.png" width="720" height="240">
+  <img src="https://github.com/munozcar/iris/blob/main/src/iris/Images/comparekepler.png" width="500" height="275">
   <br>
 </p>
 
