@@ -8,7 +8,6 @@
 2. [2 Components H2O](#2-Components-H2O)
 3. [2 Components H2O and CO2 with Thermal Broadening](#2-Components-H2O-and-CO2-with-Thermal-Broadening)
 4. [2 Components H2O and CO2 with Keplerian Broadening](#2-Components-H2O-and-CO2-with-Keplerian-Broadening)
-5. [H2O with Power-law Temperature Gradient](#H2O-with-Power-law-Temperature-Gradient)
 
 ---
 
@@ -245,6 +244,4 @@ compiled_slab_keplerian_jit = jax.jit(compiled_slab_keplerian)
 downsampled_model, full_model = compiled_slab_keplerian_jit(distance, T_ex, N_mol, A_au, dV, inc, M_star, r_in, fine_wgrid, obs_wgrid, R)
 ```
 
-
-## H2O with Power-law Temperature Gradient
 
