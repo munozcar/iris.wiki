@@ -244,4 +244,7 @@ compiled_slab_keplerian_jit = jax.jit(compiled_slab_keplerian)
 downsampled_model, full_model = compiled_slab_keplerian_jit(distance, T_ex, N_mol, A_au, dV, inc, M_star, r_in, fine_wgrid, obs_wgrid, R)
 ```
 
+Below we can see a comparison between the same (full resolution) slab model with and without Keplerian broadening:
+
+
 
